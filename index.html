@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Q-Sense — A student project proposing a smart queue and crowd intelligence system with digital tokens, estimated wait tracking, and counter coordination." />
+  <title>Q-Sense — Smart Queue &amp; Crowd Intelligence Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Q-Sense home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <path d="M14 14h3v3h-3z" />
+            <path d="M20 14v7" />
+            <path d="M14 20h3" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Q-Sense</span>
+          <span class="brand-badge">Student Project</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link">Home</a></li>
+          <li><a href="#problem" class="nav-link">The Problem</a></li>
+          <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+          <li><a href="#visitor-demo" class="nav-link">Visitor Demo</a></li>
+          <li><a href="#staff-dashboard" class="nav-link">Staff Dashboard</a></li>
+          <li><a href="#where-it-helps" class="nav-link">Where It Helps</a></li>
+          <li><a href="#project-goal" class="nav-link">Goal</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. Home / Hero Section -->
+    <section id="home" class="hero-section section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Smart Queue &amp; Crowd Intelligence Concept</span>
+          </div>
+          <h1>Skip the queue. Keep your place.</h1>
+          <p class="hero-lead">
+            Q-Sense lets visitors scan a QR code for a digital token, monitor estimated wait times on their phone, and return when their turn is near while staff coordinate counters from a live dashboard.
+          </p>
+          <div class="hero-actions">
+            <a href="#visitor-demo" class="btn btn-primary">
+              <span>Try the demo</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#how-it-works" class="btn btn-secondary">
+              <span>See how it works</span>
+            </a>
+          </div>
+          <p class="hero-note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+            <span>Interactive front-end demo using sample data. Wait times are estimates, not guarantees.</span>
+          </p>
+        </div>
+
+        <!-- Polished Phone Mockup -->
+        <div class="hero-visual" aria-label="Sample mobile token status preview">
+          <div class="phone-frame">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <div class="phone-screen">
+              <div class="phone-topbar">
+                <span class="phone-location">Sample Campus Admin Desk</span>
+                <span class="phone-pill">Preview</span>
+              </div>
+
+              <div class="phone-token-card">
+                <span class="token-label">Your Digital Token</span>
+                <div class="token-number" id="hero-token-code">A-04</div>
+                <span class="token-service">Service: ID Card Renewal</span>
+              </div>
+
+              <div class="phone-metrics">
+                <div class="phone-metric">
+                  <span class="metric-label">Queue Position</span>
+                  <strong class="metric-value">#3</strong>
+                </div>
+                <div class="phone-metric">
+                  <span class="metric-label">People Ahead</span>
+                  <strong class="metric-value">2</strong>
+                </div>
+                <div class="phone-metric metric-accent">
+                  <span class="metric-label">Est. Wait</span>
+                  <strong class="metric-value">~8 min</strong>
+                </div>
+              </div>
+
+              <div class="phone-progress-block">
+                <div class="progress-header">
+                  <span>Now serving: <strong>A-02</strong></span>
+                  <span>Counter 1</span>
+                </div>
+                <div class="progress-track" aria-hidden="true">
+                  <div class="progress-fill" style="width: 65%;"></div>
+                </div>
+                <p class="phone-status-msg">
+                  You can step away from the desk. Return when 1 person remains ahead.
+                </p>
+              </div>
+
+              <p class="phone-disclaimer">
+                Sample mockup — wait times are estimates and may change.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. The Problem -->
+    <section id="problem" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">The Problem</span>
+          <h2>Why traditional queues frustrate visitors and staff</h2>
+          <p class="section-subtitle">
+            Traditional paper slips and counter callouts leave visitors guessing how long they will wait or when they need to be back at the desk.
+          </p>
+        </div>
+
+        <div class="cards-grid problem-grid">
+          <article class="info-card">
+            <div class="card-icon icon-amber" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
+            <h3>Uncertain wait times</h3>
+            <p>
+              A numbered slip shows your token, but not how many active visitors remain ahead or roughly how fast a service counter is moving.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <div class="card-icon icon-amber" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <h3>Crowded waiting areas</h3>
+            <p>
+              Because people cannot tell when their turn is near, everyone stays clustered near the counter to avoid missing a verbal callout.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <div class="card-icon icon-amber" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <path d="M8 21h8" />
+                <path d="M12 17v4" />
+              </svg>
+            </div>
+            <h3>Limited counter visibility</h3>
+            <p>
+              Without a structured queue view across services, staff have a harder time spotting backlogs or balancing counters during busy periods.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. How It Works -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">How It Works</span>
+          <h2>Five simple steps from arrival to counter</h2>
+          <p class="section-subtitle">
+            Designed so visitors do not need to install an app or share personal information to hold their place in line.
+          </p>
+        </div>
+
+        <ol class="steps-timeline" aria-label="Five step Q-Sense visitor journey">
+          <li class="step-card">
+            <div class="step-header">
+              <span class="step-number">01</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1" />
+                  <rect x="14" y="3" width="7" height="7" rx="1" />
+                  <rect x="3" y="14" width="7" height="7" rx="1" />
+                  <path d="M14 14h3v3h-3z" />
+                  <path d="M20 14v7" />
+                  <path d="M14 20h3" />
+                </svg>
+              </span>
+            </div>
+            <h3>Scan QR</h3>
+            <p>Visitor scans the location’s posted QR code at the entrance or reception desk.</p>
+          </li>
+
+          <li class="step-card">
+            <div class="step-header">
+              <span class="step-number">02</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="8" y1="6" x2="21" y2="6" />
+                  <line x1="8" y1="12" x2="21" y2="12" />
+                  <line x1="8" y1="18" x2="21" y2="18" />
+                  <circle cx="4" cy="6" r="1" />
+                  <circle cx="4" cy="12" r="1" />
+                  <circle cx="4" cy="18" r="1" />
+                </svg>
+              </span>
+            </div>
+            <h3>Select service</h3>
+            <p>Choose the needed counter service, such as ID Card or Certificate verification.</p>
+          </li>
+
+          <li class="step-card">
+            <div class="step-header">
+              <span class="step-number">03</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="2" width="14" height="20" rx="2" />
+                  <line x1="12" y1="18" x2="12.01" y2="18" />
+                </svg>
+              </span>
+            </div>
+            <h3>Get token</h3>
+            <p>Receive a digital token immediately in the browser—no sign-up or personal data needed.</p>
+          </li>
+
+          <li class="step-card">
+            <div class="step-header">
+              <span class="step-number">04</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+              </span>
+            </div>
+            <h3>Track queue</h3>
+            <p>Check queue position, people ahead, and estimated wait time from anywhere nearby.</p>
+          </li>
+
+          <li class="step-card">
+            <div class="step-header">
+              <span class="step-number">05</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+              </span>
+            </div>
+            <h3>Return when your turn is near</h3>
+            <p>Walk back to the designated counter only as your token approaches the front.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. Interactive Visitor Demo -->
+    <section id="visitor-demo" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Interactive Demo</span>
+          <h2>Try the visitor queue experience</h2>
+          <p class="section-subtitle">
+            Simulated browser demo with sample queue data. No personal information is requested or stored, and no live QR scanner or backend is connected.
+          </p>
+        </div>
+
+        <div class="demo-layout">
+          <!-- Left: Simulated QR Arrival & Service Selection -->
+          <div class="demo-panel">
+            <div class="panel-header">
+              <div>
+                <span class="panel-kicker">Step 1–3 · Visitor Check-In</span>
+                <h3>Select a sample service</h3>
+              </div>
+              <span class="demo-badge">Local Demo State</span>
+            </div>
+
+            <div class="qr-banner">
+              <div class="qr-box" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1" />
+                  <rect x="14" y="3" width="7" height="7" rx="1" />
+                  <rect x="3" y="14" width="7" height="7" rx="1" />
+                  <path d="M14 14h3v3h-3z" />
+                  <path d="M20 14v7" />
+                  <path d="M14 20h3" />
+                </svg>
+              </div>
+              <div>
+                <strong>Simulated Location QR</strong>
+                <p>Sample Student Services Center — choose a service below instead of scanning a physical QR code.</p>
+              </div>
+            </div>
+
+            <fieldset class="service-fieldset">
+              <legend class="fieldset-legend">Available sample services</legend>
+              <div class="service-options" id="visitor-service-options" role="radiogroup" aria-label="Sample services">
+                <!-- Populated by app.js -->
+              </div>
+            </fieldset>
+
+            <div class="demo-controls-row">
+              <button type="button" class="btn btn-primary" id="join-queue-btn">
+                Join queue
+              </button>
+              <button type="button" class="btn btn-secondary" id="reset-demo-btn">
+                Reset demo
+              </button>
+            </div>
+
+            <p class="privacy-note">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+              <span>Privacy first: Q-Sense demo works anonymously without asking for your name, phone, or email.</span>
+            </p>
+          </div>
+
+          <!-- Right: Live Token Status & Advance Queue Control -->
+          <div class="demo-panel demo-status-panel" aria-live="polite">
+            <div class="panel-header">
+              <div>
+                <span class="panel-kicker">Step 4–5 · Digital Token</span>
+                <h3>Your queue status</h3>
+              </div>
+              <span class="status-pill" id="visitor-status-pill">Not in queue</span>
+            </div>
+
+            <!-- Empty state before joining -->
+            <div class="token-empty-state" id="visitor-empty-state">
+              <div class="empty-icon" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="2" width="14" height="20" rx="2" />
+                  <path d="M9 8h6" />
+                  <path d="M9 12h6" />
+                  <path d="M9 16h4" />
+                </svg>
+              </div>
+              <h4>No active token yet</h4>
+              <p>Select a service on the left and click <strong>Join queue</strong> to generate a sample token and watch your queue position update.</p>
+            </div>
+
+            <!-- Active token state -->
+            <div class="token-active-state" id="visitor-active-state" hidden>
+              <div class="active-token-banner" id="active-token-banner">
+                <div>
+                  <span class="token-label">Token Number</span>
+                  <div class="active-token-code" id="visitor-token-code">A-05</div>
+                  <div class="active-token-service" id="visitor-token-service">ID Card · Counter 1</div>
+                </div>
+                <div class="serving-callout">
+                  <span class="serving-label">Currently Serving</span>
+                  <strong class="serving-code" id="visitor-now-serving">A-02</strong>
+                </div>
+              </div>
+
+              <div class="visitor-metrics-grid">
+                <div class="visitor-metric-card">
+                  <span class="metric-label">Queue Position</span>
+                  <strong class="metric-value" id="visitor-position">#3</strong>
+                </div>
+                <div class="visitor-metric-card">
+                  <span class="metric-label">People Ahead</span>
+                  <strong class="metric-value" id="visitor-ahead">2</strong>
+                </div>
+                <div class="visitor-metric-card metric-highlight">
+                  <span class="metric-label">Estimated Wait</span>
+                  <strong class="metric-value" id="visitor-wait">~8 min</strong>
+                </div>
+              </div>
+
+              <div class="visitor-progress-section">
+                <div class="progress-header">
+                  <span id="visitor-progress-label">Moving toward your turn</span>
+                  <span id="visitor-progress-percent">50%</span>
+                </div>
+                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" id="visitor-progress-bar" aria-label="Queue progress toward your turn">
+                  <div class="progress-fill" id="visitor-progress-fill" style="width: 50%;"></div>
+                </div>
+                <p class="visitor-guidance" id="visitor-guidance">
+                  You may wait nearby and return when 1 person remains ahead.
+                </p>
+              </div>
+
+              <div class="demo-controls-row">
+                <button type="button" class="btn btn-amber" id="visitor-advance-btn">
+                  Advance queue (simulate next call)
+                </button>
+              </div>
+            </div>
+
+            <div class="estimate-warning" role="note">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+              <span><strong>Note:</strong> Wait times are estimates and may change based on service complexity and counter availability.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Staff Dashboard Preview -->
+    <section id="staff-dashboard" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Staff Dashboard Preview</span>
+          <h2>Coordinate services, counters, and active queues</h2>
+          <p class="section-subtitle">
+            Project demo using sample data. Staff can call the next token for each service, pause or open counters, and review historical busy periods.
+          </p>
+        </div>
+
+        <div class="staff-shell">
+          <div class="staff-toolbar">
+            <div class="staff-title-group">
+              <span class="demo-badge demo-badge-amber">Project Demo · Sample Data</span>
+              <h3>Sample Desk Operations Console</h3>
+            </div>
+            <div class="staff-summary-pills" id="staff-summary-pills">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+
+          <div class="staff-grid">
+            <!-- Service Queues & Call Next -->
+            <div class="staff-card staff-queues-card">
+              <div class="staff-card-head">
+                <div>
+                  <h4>Active Service Queues</h4>
+                  <p>Calling the next token also updates the Visitor Demo above when you hold a token in that service.</p>
+                </div>
+              </div>
+
+              <div class="queue-table-wrapper">
+                <table class="queue-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Service</th>
+                      <th scope="col">Counter</th>
+                      <th scope="col">Serving</th>
+                      <th scope="col">Waiting</th>
+                      <th scope="col">Avg / Token</th>
+                      <th scope="col">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="staff-queue-rows">
+                    <!-- Populated by app.js -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Counter Status Management -->
+            <div class="staff-card staff-counters-card">
+              <div class="staff-card-head">
+                <div>
+                  <h4>Counter Status</h4>
+                  <p>Toggle sample counters between Open and Paused.</p>
+                </div>
+              </div>
+              <ul class="counter-list" id="staff-counter-list">
+                <!-- Populated by app.js -->
+              </ul>
+            </div>
+
+            <!-- Busy-Period Queue Activity Chart -->
+            <div class="staff-card staff-chart-card">
+              <div class="staff-card-head">
+                <div>
+                  <h4>Sample Busy-Period Summary</h4>
+                  <p>Illustrative past queue activity by hour to help staff plan counter coverage. Historical patterns inform staffing and do not guarantee wait times.</p>
+                </div>
+              </div>
+
+              <div class="activity-chart" id="busy-period-chart" role="img" aria-label="Sample hourly queue activity chart showing peak arrivals between 10 AM and 12 PM and a smaller afternoon peak around 2 PM">
+                <!-- Populated by app.js -->
+              </div>
+
+              <div class="chart-legend">
+                <span><span class="legend-swatch swatch-normal" aria-hidden="true"></span> Moderate sample volume</span>
+                <span><span class="legend-swatch swatch-peak" aria-hidden="true"></span> Peak sample period (10 AM–12 PM)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Where It Could Help -->
+    <section id="where-it-helps" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Where It Could Help</span>
+          <h2>Adaptable to any counter-based waiting room</h2>
+          <p class="section-subtitle">
+            Each location can configure its own services and counters—matching how their desks operate without forcing one fixed workflow.
+          </p>
+        </div>
+
+        <div class="cards-grid places-grid">
+          <article class="place-card">
+            <div class="card-icon icon-teal" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c3 3 9 3 12 0v-5" />
+              </svg>
+            </div>
+            <h3>College offices</h3>
+            <p>Admissions, ID card desks, fee counters, and certificate verification during busy semester starts.</p>
+          </article>
+
+          <article class="place-card">
+            <div class="card-icon icon-teal" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 6v12" />
+                <path d="M6 12h12" />
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+              </svg>
+            </div>
+            <h3>Hospitals</h3>
+            <p>Outpatient registration, lab sample drop-off, and pharmacy pickup desks to reduce lobby crowding.</p>
+          </article>
+
+          <article class="place-card">
+            <div class="card-icon icon-teal" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21h18" />
+                <path d="M3 10h18" />
+                <path d="M5 6l7-3 7 3" />
+                <path d="M6 10v11" />
+                <path d="M12 10v11" />
+                <path d="M18 10v11" />
+              </svg>
+            </div>
+            <h3>Banks</h3>
+            <p>Teller windows, account updates, and advisory desks organized by separate service queues.</p>
+          </article>
+
+          <article class="place-card">
+            <div class="card-icon icon-teal" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="2" width="16" height="20" rx="2" />
+                <path d="M9 22v-4h6v4" />
+                <path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01" />
+              </svg>
+            </div>
+            <h3>Government offices</h3>
+            <p>Document submissions, license renewals, and citizen helpdesks with clear counter routing.</p>
+          </article>
+
+          <article class="place-card">
+            <div class="card-icon icon-teal" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+                <path d="M7 2v20" />
+                <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+              </svg>
+            </div>
+            <h3>Restaurants</h3>
+            <p>Table waitlist tracking and takeaway order pickup without crowding the entrance.</p>
+          </article>
+
+          <article class="place-card">
+            <div class="card-icon icon-teal" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+              </svg>
+            </div>
+            <h3>Service centers</h3>
+            <p>Device repair drop-off, warranty claims, and pickup counters with distinct queues.</p>
+          </article>
+
+          <article class="place-card">
+            <div class="card-icon icon-teal" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+                <path d="M13 5v2" />
+                <path d="M13 17v2" />
+                <path d="M13 11v2" />
+              </svg>
+            </div>
+            <h3>Ticket counters</h3>
+            <p>Transit terminals, box offices, and event check-ins managing surge arrivals.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Project Goal -->
+    <section id="project-goal" class="section">
+      <div class="container">
+        <div class="goal-box">
+          <div class="goal-intro">
+            <span class="section-tag">Project Goal</span>
+            <h2>A calmer, clearer waiting experience</h2>
+            <p>
+              Q-Sense is designed as a lightweight, practical concept for everyday service spaces—focusing on transparency for visitors and straightforward coordination for staff.
+            </p>
+          </div>
+
+          <div class="goal-pillars">
+            <div class="goal-item">
+              <span class="goal-check" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </span>
+              <div>
+                <h3>Reduce unnecessary waiting near desks</h3>
+                <p>Keep lobbies and hallways less congested by letting visitors step away safely after taking a digital token.</p>
+              </div>
+            </div>
+
+            <div class="goal-item">
+              <span class="goal-check" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </span>
+              <div>
+                <h3>Help visitors decide when to return</h3>
+                <p>Show position, people ahead, and clearly labeled wait estimates so people can plan their time instead of guessing.</p>
+              </div>
+            </div>
+
+            <div class="goal-item">
+              <span class="goal-check" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </span>
+              <div>
+                <h3>Help staff coordinate counters</h3>
+                <p>Give staff one view of active service queues, counter status, and historical busy periods to allocate desks effectively.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. Footer -->
+  <footer class="site-footer" id="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <a href="#home" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <path d="M14 14h3v3h-3z" />
+              <path d="M20 14v7" />
+              <path d="M14 20h3" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Q-Sense</span>
+          </span>
+        </a>
+        <p class="footer-desc">
+          Smart queue and crowd intelligence concept showcasing QR-based digital tokens and counter coordination.
+        </p>
+        <span class="student-demo-tag">Student project demo</span>
+      </div>
+
+      <div class="footer-links-col">
+        <h3>Sections</h3>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#problem">The Problem</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#visitor-demo">Visitor Demo</a></li>
+          <li><a href="#staff-dashboard">Staff Dashboard</a></li>
+          <li><a href="#where-it-helps">Where It Helps</a></li>
+          <li><a href="#project-goal">Project Goal</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-meta-col">
+        <h3>Project Details</h3>
+        <dl class="placeholder-list">
+          <div>
+            <dt>Submitted by</dt>
+            <dd>[Student Name Placeholder]</dd>
+          </div>
+          <div>
+            <dt>Course</dt>
+            <dd>[Course / Program Placeholder]</dd>
+          </div>
+          <div>
+            <dt>Institution</dt>
+            <dd>[College / University Placeholder]</dd>
+          </div>
+          <div>
+            <dt>Contact</dt>
+            <dd>[Email / Contact Placeholder]</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>Q-Sense — Front-end interactive prototype using sample local state only. No real QR scanning, live alerts, or backend database is connected.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
